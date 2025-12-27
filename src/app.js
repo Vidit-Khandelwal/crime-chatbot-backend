@@ -11,7 +11,7 @@ app.use(express.urlencoded({extended: true}))
 app.use(cookieParser())
 app.use(morgan("dev"));
 
-app.use('/auth', authRouter);
-app.use('/complaints', complaintRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/complaints', complaintRouter);
 
 export { app }
