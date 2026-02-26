@@ -22,16 +22,16 @@ export const loginWithPassword = async (req, res, next) => {
   console.log(email, password);
   const user = await User.findOne({ email });
   if (!user) {
-    return next(new AppError(404, `no user with given email ${email}`));
+    return next(`no user with given email ${email}`);
   }
 
   if (!user.correctPassword(password)) {
-    return next(new AppError(403, "invalid password"));
+    return next("invalid password");
   }
 
   const token = createAccessToken({ _id: user._id, name: user.name, email });
   res.cookie("authToken", token, {
-    maxAge: 20 * 24 * 60 * 60 * 60,
+    maxAge: 20 * 24 * 60 * 60 * 1000,
   });
 
   return res.status(200).json({
@@ -45,8 +45,8 @@ export const logout = (req, res, next) => {
 };
 
 export const signup = async (req, res, next) => {
-  const { username, email, password} = req.body;
-  const newUser = await User.create({ username, email, password});
+  const { username, email, password } = req.body;
+  const newUser = await User.create({ username, email, password });
   const token = createAccessToken({ _id: newUser._id, username, email });
   res.cookie("authToken", token, {
     maxAge: 20 * 24 * 60 * 60 * 60,
@@ -78,6 +78,6 @@ export const protect = async (req, res, next) => {
     console.log(decoded);
     next();
   } catch (error) {
-    return next(new AppError(403, "invalid token"));
+    return next("invalid token");
   }
 };
